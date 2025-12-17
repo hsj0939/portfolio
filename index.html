@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hwang's Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero-header">
+        <div class="container">
+            <div class="profile-box">
+                <!-- <img src="https://via.placeholder.com/150" alt="Profile" class="profile-img"> -->
+            </div>
+
+            <h1>
+                Hello, I'm <span class="gradient-text">Hwang Seo-jin</span>
+            </h1>
+            <p class="role-text">AI Software Developer & Data Analyst</p>
+            
+            <p class="bio-text">
+                데이터로 문제를 정의하고 AI 기술로 해결책을 제시하는 개발자 황서진입니다.<br>
+                Python과 Electron을 활용한 애플리케이션 개발부터<br>
+                데이터 분석 및 게임 개발까지 폭넓은 기술적 도전을 즐깁니다.
+            </p>
+
+            <div class="header-links">
+                <a href="https://github.com/hsj0939" target="_blank" class="link-btn outline">GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="card-grid"></div>
+        <div class="card-grid">
+            <a href="https://github.com/hsj0939/hsj0939.github.io" class="holo-card" target="_blank">
+                <div class="overlay"></div> <div class="content">
+                    <h3>소설 AI 편집기</h3>
+                    <p>Electron과 Python 기반 데스크탑 앱입니다. 작가의 문체를 분석하여 자동 교정 기능을 제공합니다.</p>
+                    <div class="tags">
+                        <span>Electron</span>
+                        <span>Python</span>
+                        <span>AI</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://github.com/dmu-7team/NitroRogue" class="holo-card style-2" target="_blank">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h3>NitroRogue</h3>
+                    <p>NitroRogue는 Unity 엔진을 기반으로 한 멀티플레이 로그라이크 게임입니다. 플레이어들이 협력하여 점차 강해지는 적들을 물리치며 생존하는 전투 중심 구조로 설계되었습니다.</p>
+                    <div class="tags">
+                        <span>Game</span>
+                        <span>Unity</span>
+                        <span>Multisever</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://github.com/hsj0939/BigdataClass" class="holo-card style-3" target="_blank">
+                <div class="overlay"></div>
+                <div class="content">
+                    <h3>전동킥보드 견인현황&주차구역 데이터 분석</h3>
+                    <p>서울 열린광장 전동킥보드 견인현황&주차구역 데이터를 활용하여 견인이 많이되는 공간과 시간을 분석하여 인사이트를 도출하였다.</p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>data</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <script>
+            const cards = document.querySelectorAll('.holo-card');
+
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left; // 카드 내 마우스 X 좌표
+                    const y = e.clientY - rect.top;  // 카드 내 마우스 Y 좌표
+                    
+                    // 회전 각도 계산 (중심을 기준으로)
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = ((y - centerY) / centerY) * -10; // X축 회전 (위아래)
+                    const rotateY = ((x - centerX) / centerX) * 10;  // Y축 회전 (좌우)
+
+                    // 카드 기울기 적용
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                    
+                    // 빛 반사 효과 위치 이동
+                    const overlay = card.querySelector('.overlay');
+                    overlay.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 80%)`;
+                    overlay.style.opacity = '1';
+                });
+
+                // 마우스가 떠나면 원래대로 복귀
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+                    const overlay = card.querySelector('.overlay');
+                    overlay.style.opacity = '0';
+                });
+            });
+        </script>
+    </section>
+</body>
+</html>
